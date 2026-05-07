@@ -1,0 +1,71 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+command_timeout = 750
+palette = "windows_setup"
+
+format = """
+$os\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$dotnet\
+$cmd_duration\
+$line_break\
+$character"""
+
+[palettes.windows_setup]
+blue = "#4cc9f0"
+green = "#7bd88f"
+yellow = "#f5c542"
+red = "#ff6b6b"
+text = "#e8edf2"
+muted = "#9aa7b5"
+
+[os]
+disabled = false
+style = "bold blue"
+
+[os.symbols]
+Windows = "Win "
+
+[directory]
+style = "bold text"
+truncation_length = 3
+truncate_to_repo = false
+read_only = " ro"
+
+[git_branch]
+symbol = "git "
+style = "bold yellow"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "red"
+format = "([$all_status$ahead_behind]($style) )"
+
+[python]
+symbol = "py "
+style = "green"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = "node "
+style = "green"
+format = "[$symbol$version]($style) "
+
+[dotnet]
+symbol = ".NET "
+style = "blue"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 1000
+style = "muted"
+format = "took [$duration]($style) "
+
+[character]
+success_symbol = "[>](bold green)"
+error_symbol = "[>](bold red)"

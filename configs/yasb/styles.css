@@ -1,0 +1,51 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #e8edf2;
+}
+
+.yasb-bar {
+  background: rgba(20, 24, 31, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.widget {
+  padding: 0 10px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.glazewm-workspaces {
+  padding-left: 2px;
+}
+
+.glazewm-workspaces .ws-btn {
+  min-width: 26px;
+  margin: 0 2px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: #9aa7b5;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.glazewm-workspaces .ws-btn.active {
+  color: #10151c;
+  background: #4cc9f0;
+}
+
+.active-window-widget {
+  color: #cbd5df;
+}
+
+.clock-widget {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.cpu-widget,
+.memory-widget,
+.volume-widget,
+.battery-widget {
+  background: rgba(255, 255, 255, 0.06);
+}
