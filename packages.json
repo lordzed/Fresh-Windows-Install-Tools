@@ -45,6 +45,13 @@
       "winget_args": ["install", "--id", "GitHub.Copilot", "-e", "--accept-source-agreements", "--accept-package-agreements"]
     },
     {
+      "id": "GitHub.cli",
+      "name": "GitHub CLI",
+      "description": "Official GitHub command-line tool for repositories, auth, issues, and pull requests.",
+      "selected": true,
+      "winget_args": ["install", "--id", "GitHub.cli", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
       "id": "Anysphere.Cursor",
       "name": "Cursor",
       "description": "Cursor editor. Use the Command Palette after launch to install the native cursor shell command.",

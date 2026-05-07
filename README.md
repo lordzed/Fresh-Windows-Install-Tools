@@ -1,55 +1,109 @@
 # Windows Setup Installer
 
-A small Windows desktop app for installing tools and applying repeatable user configs.
+A lightweight Windows desktop installer for setting up a development and tiling-window workflow in one pass. The app installs selected tools, copies known-good configuration templates, and backs up existing user configs before replacing them.
 
-The first bundle targets a GlazeWM + YASB setup:
+## Features
 
-- GlazeWM via WinGet package `glzr-io.glazewm`
-- YASB via WinGet package `AmN.yasb`
-- JetBrainsMono Nerd Font via WinGet package `DEVCOM.JetBrainsMonoNerdFont`
-- PowerShell 7 via WinGet package `Microsoft.PowerShell`
-- Node.js LTS via WinGet package `OpenJS.NodeJS.LTS`
-- Codex CLI via npm package `@openai/codex`
-- Gemini CLI via npm package `@google/gemini-cli`
-- GitHub Copilot CLI via WinGet package `GitHub.Copilot`
-- Cursor via WinGet package `Anysphere.Cursor`
-- Fastfetch via WinGet package `Fastfetch-cli.Fastfetch`
-- Starship via WinGet package `Starship.Starship`
-- GlazeWM config copied to `%USERPROFILE%\.glzr\glazewm\config.yaml`
-- YASB config copied to `%USERPROFILE%\.config\yasb\config.yaml`
-- YASB styles copied to `%USERPROFILE%\.config\yasb\styles.css`
-- Starship config copied to `%USERPROFILE%\.config\starship.toml`
-- Starship PowerShell init appended to `%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
+- Tkinter desktop UI with selectable packages
+- WinGet package installation
+- Global npm CLI installation
+- Config template deployment with timestamped backups
+- Idempotent PowerShell profile snippets
+- Optional post-install startup commands for GlazeWM and YASB
+
+## Included Packages
+
+The default manifest installs:
+
+- `DEVCOM.JetBrainsMonoNerdFont` - JetBrainsMono Nerd Font
+- `Microsoft.PowerShell` - PowerShell 7
+- `OpenJS.NodeJS.LTS` - Node.js LTS for npm CLIs
+- `@openai/codex` - Codex CLI via npm
+- `@google/gemini-cli` - Gemini CLI via npm
+- `GitHub.Copilot` - GitHub Copilot CLI
+- `Anysphere.Cursor` - Cursor editor
+- `Fastfetch-cli.Fastfetch` - Fastfetch
+- `Starship.Starship` - Starship prompt
+- `glzr-io.glazewm` - GlazeWM
+- `AmN.yasb` - YASB
+
+## Configs Applied
+
+The installer copies these templates:
+
+- `configs/glazewm/config.yaml` to `%USERPROFILE%\.glzr\glazewm\config.yaml`
+- `configs/yasb/config.yaml` to `%USERPROFILE%\.config\yasb\config.yaml`
+- `configs/yasb/styles.css` to `%USERPROFILE%\.config\yasb\styles.css`
+- `configs/starship/starship.toml` to `%USERPROFILE%\.config\starship.toml`
+
+It also appends Starship initialization to:
+
+```text
+%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1
+```
+
+## Requirements
+
+- Windows 10 or Windows 11
+- Python 3.14 or newer
+- WinGet/App Installer
+- Internet access for package downloads
+
+Node.js is installed by the manifest before npm-based CLIs. If the current terminal does not see `npm` immediately after Node.js installation, restart the terminal and rerun the installer.
 
 ## Run
+
+From this repository:
+
+```powershell
+.\Start-Installer.ps1
+```
+
+or:
 
 ```powershell
 python app.py
 ```
 
-## How It Works
+## Customize Packages
 
-Packages and config files are defined in `packages.json`. To add another app, add a new object to the `packages` list. WinGet entries use `winget_args`; global npm entries use `"install_type": "npm_global"` and `npm_package`. To add another config file, place the template under `configs/` and add an entry to `config_files`.
+Edit `packages.json`.
 
-The app backs up existing target config files before replacing them. Backups are written next to the original file with a timestamp suffix. PowerShell profile snippets are appended once using a marker comment, and an existing profile is backed up before the snippet is added.
+WinGet package example:
+
+```json
+{
+  "id": "Microsoft.PowerShell",
+  "name": "PowerShell 7",
+  "selected": true,
+  "winget_args": ["install", "--id", "Microsoft.PowerShell", "-e"]
+}
+```
+
+npm global package example:
+
+```json
+{
+  "id": "@openai/codex",
+  "name": "Codex CLI",
+  "selected": true,
+  "install_type": "npm_global",
+  "npm_package": "@openai/codex"
+}
+```
+
+## Validate Changes
+
+Run these before committing:
+
+```powershell
+python -m py_compile app.py
+python -m json.tool packages.json
+python -c "import tomllib, pathlib; tomllib.loads(pathlib.Path('configs/starship/starship.toml').read_text())"
+```
 
 ## Notes
 
-- WinGet is required for automatic package installation.
-- Node.js/npm is required for npm-based CLIs. The installer includes Node.js LTS before Codex and Gemini so a second run is usually not needed.
-- Some installers may still show prompts depending on the package.
-- Run the app from a normal user account first. Use an elevated terminal only if a selected package requires admin rights.
-- Config templates are intentionally minimal starters. Tune them after installation for your exact monitors, shortcuts, and widgets.
-- Cursor's native Windows app can be installed with WinGet. Cursor's separate `cursor-agent` installer is officially documented for Windows through WSL; for the native `cursor` shell command, open Cursor and run `Shell Command: Install 'cursor' command in PATH` from the Command Palette.
-
-## Sources Checked
-
-- Microsoft WinGet docs: https://learn.microsoft.com/en-us/windows/package-manager/winget/
-- YASB installation docs: https://docs.yasb.dev/latest/installation
-- YASB config docs: https://docs.yasb.dev/latest/configuration
-- GlazeWM repository/docs: https://github.com/glzr-io/glazewm
-- Starship install/config docs: https://starship.rs/guide/ and https://starship.rs/config/
-- OpenAI Codex CLI docs/repo: https://help.openai.com/en/articles/11096431 and https://github.com/openai/codex
-- Gemini CLI docs/repo: https://google-gemini.github.io/gemini-cli/docs/get-started/ and https://github.com/google-gemini/gemini-cli
-- GitHub Copilot CLI docs: https://docs.github.com/copilot/how-tos/set-up/install-copilot-cli
-- Cursor CLI docs: https://docs.cursor.com/tools/cli and https://docs.cursor.com/en/cli/installation
+- Existing config files are backed up next to the original using a timestamped `.bak` suffix.
+- Cursor's native Windows app is installed through WinGet. To add the `cursor` shell command, open Cursor and run `Shell Command: Install 'cursor' command in PATH` from the Command Palette.
+- Some installers may show their own prompts or require admin rights.
