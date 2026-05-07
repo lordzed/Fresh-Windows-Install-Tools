@@ -1,0 +1,126 @@
+{
+  "packages": [
+    {
+      "id": "DEVCOM.JetBrainsMonoNerdFont",
+      "name": "JetBrainsMono Nerd Font",
+      "description": "Recommended font for YASB icons and status text.",
+      "selected": true,
+      "winget_args": ["install", "--id", "DEVCOM.JetBrainsMonoNerdFont", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "Microsoft.PowerShell",
+      "name": "PowerShell 7",
+      "description": "Latest stable PowerShell 7 release from Microsoft.",
+      "selected": true,
+      "winget_args": ["install", "--id", "Microsoft.PowerShell", "-e", "--source", "winget", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "OpenJS.NodeJS.LTS",
+      "name": "Node.js LTS",
+      "description": "Runtime required for npm-based CLIs like Codex and Gemini.",
+      "selected": true,
+      "winget_args": ["install", "--id", "OpenJS.NodeJS.LTS", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "@openai/codex",
+      "name": "Codex CLI",
+      "description": "OpenAI Codex command-line coding agent.",
+      "selected": true,
+      "install_type": "npm_global",
+      "npm_package": "@openai/codex"
+    },
+    {
+      "id": "@google/gemini-cli",
+      "name": "Gemini CLI",
+      "description": "Google Gemini command-line AI agent.",
+      "selected": true,
+      "install_type": "npm_global",
+      "npm_package": "@google/gemini-cli"
+    },
+    {
+      "id": "GitHub.Copilot",
+      "name": "GitHub Copilot CLI",
+      "description": "GitHub Copilot command-line assistant.",
+      "selected": true,
+      "winget_args": ["install", "--id", "GitHub.Copilot", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "Anysphere.Cursor",
+      "name": "Cursor",
+      "description": "Cursor editor. Use the Command Palette after launch to install the native cursor shell command.",
+      "selected": true,
+      "winget_args": ["install", "--id", "Anysphere.Cursor", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "Fastfetch-cli.Fastfetch",
+      "name": "Fastfetch",
+      "description": "Fast system information tool for the terminal.",
+      "selected": true,
+      "winget_args": ["install", "--id", "Fastfetch-cli.Fastfetch", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "Starship.Starship",
+      "name": "Starship",
+      "description": "Fast, customizable shell prompt for PowerShell and other shells.",
+      "selected": true,
+      "winget_args": ["install", "--id", "Starship.Starship", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "glzr-io.glazewm",
+      "name": "GlazeWM",
+      "description": "Tiling window manager for Windows.",
+      "selected": true,
+      "winget_args": ["install", "--id", "glzr-io.glazewm", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    },
+    {
+      "id": "AmN.yasb",
+      "name": "YASB",
+      "description": "Configurable Windows status bar with GlazeWM integration.",
+      "selected": true,
+      "winget_args": ["install", "--id", "AmN.yasb", "-e", "--accept-source-agreements", "--accept-package-agreements"]
+    }
+  ],
+  "config_files": [
+    {
+      "name": "GlazeWM config",
+      "source": "configs/glazewm/config.yaml",
+      "target": "%USERPROFILE%/.glzr/glazewm/config.yaml"
+    },
+    {
+      "name": "YASB config",
+      "source": "configs/yasb/config.yaml",
+      "target": "%USERPROFILE%/.config/yasb/config.yaml"
+    },
+    {
+      "name": "YASB styles",
+      "source": "configs/yasb/styles.css",
+      "target": "%USERPROFILE%/.config/yasb/styles.css"
+    },
+    {
+      "name": "Starship config",
+      "source": "configs/starship/starship.toml",
+      "target": "%USERPROFILE%/.config/starship.toml"
+    }
+  ],
+  "profile_snippets": [
+    {
+      "name": "Starship PowerShell init",
+      "target": "%USERPROFILE%/Documents/PowerShell/Microsoft.PowerShell_profile.ps1",
+      "marker": "windows-setup-installer-starship",
+      "lines": [
+        "# windows-setup-installer-starship",
+        "Invoke-Expression (&starship init powershell)"
+      ]
+    }
+  ],
+  "post_install_commands": [
+    {
+      "name": "Start GlazeWM",
+      "command": ["glazewm.exe", "start"]
+    },
+    {
+      "name": "Start YASB",
+      "command": ["yasbc", "start"]
+    }
+  ]
+}
